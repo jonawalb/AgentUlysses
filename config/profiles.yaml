@@ -1,0 +1,181 @@
+# Agent Ulysses — George Mason University Institutional Profiles
+# Each profile maps to a Mason unit, center, or initiative.
+# The scorer uses these to generate relevance rationales.
+
+institution:
+  name: "George Mason University"
+  school: "Schar School of Policy and Government"
+  location: "Fairfax, Virginia"
+  type: "R1 Research University"
+  carnegie: "Very High Research Activity"
+
+profiles:
+  taiwan_security_monitor:
+    display_name: "Taiwan Security Monitor"
+    description: "Cross-strait security analysis, strategic signaling, regional deterrence"
+    keyword_families:
+      - "indo_pacific"
+      - "deterrence_and_strategy"
+      - "intelligence_and_influence"
+    keywords:
+      - "Taiwan"
+      - "cross-strait"
+      - "Indo-Pacific"
+      - "PRC"
+      - "strategic signaling"
+      - "deterrence"
+      - "regional security"
+    relevance_template: >
+      Strong fit for Taiwan Security Monitor due to focus on {matched_themes}.
+    recipient_type: "center"
+
+  center_for_security_policy_studies:
+    display_name: "Center for Security Policy Studies"
+    description: "Defense policy, emerging tech, national security governance, deterrence"
+    keyword_families:
+      - "national_security"
+      - "deterrence_and_strategy"
+      - "defense_innovation"
+      - "governance_and_policy"
+      - "ai_and_technology"
+    keywords:
+      - "defense policy"
+      - "national security"
+      - "emerging technology"
+      - "governance"
+      - "strategic competition"
+      - "arms control"
+    relevance_template: >
+      Plausible fit for Center for Security Policy Studies given alignment with {matched_themes}.
+    recipient_type: "center"
+
+  patriot_lab:
+    display_name: "Patriot Lab"
+    description: "Defense innovation, technology transition, national security entrepreneurship"
+    keyword_families:
+      - "defense_innovation"
+      - "ai_and_technology"
+      - "cyber"
+    keywords:
+      - "defense innovation"
+      - "technology transition"
+      - "SBIR"
+      - "STTR"
+      - "rapid prototyping"
+      - "dual-use"
+      - "defense entrepreneurship"
+    relevance_template: >
+      Strong fit for Patriot Lab given focus on {matched_themes}.
+    recipient_type: "center"
+
+  cyber_ai_faculty:
+    display_name: "Cyber and AI Faculty Cluster"
+    description: "Faculty working on AI policy, cyber defense, autonomy, decision support"
+    keyword_families:
+      - "ai_and_technology"
+      - "cyber"
+      - "defense_innovation"
+    keywords:
+      - "artificial intelligence"
+      - "machine learning"
+      - "cybersecurity"
+      - "AI policy"
+      - "autonomy"
+      - "human-machine teaming"
+      - "decision support"
+    relevance_template: >
+      Potential fit for cyber/AI-focused Mason faculty working on {matched_themes}.
+    recipient_type: "faculty_pi"
+
+  resilience_homeland:
+    display_name: "Resilience and Homeland Security Programs"
+    description: "Emergency preparedness, critical infrastructure, community resilience"
+    keyword_families:
+      - "resilience"
+      - "national_security"
+    keywords:
+      - "resilience"
+      - "emergency preparedness"
+      - "critical infrastructure"
+      - "homeland security"
+      - "disaster response"
+      - "COOP"
+      - "biosecurity"
+    relevance_template: >
+      Relevant for Mason's resilience and homeland security programs addressing {matched_themes}.
+    recipient_type: "center"
+
+  intelligence_studies:
+    display_name: "Intelligence and National Security Studies"
+    description: "Intelligence analysis, influence operations, cognitive security"
+    keyword_families:
+      - "intelligence_and_influence"
+      - "national_security"
+      - "cyber"
+    keywords:
+      - "intelligence"
+      - "OSINT"
+      - "influence operations"
+      - "disinformation"
+      - "cognitive security"
+      - "information warfare"
+    relevance_template: >
+      Fits Mason's intelligence and national security studies work on {matched_themes}.
+    recipient_type: "center"
+
+  wargaming_simulation:
+    display_name: "Wargaming and Strategic Foresight"
+    description: "Wargaming, simulation, scenario analysis, red teaming"
+    keyword_families:
+      - "wargaming"
+      - "deterrence_and_strategy"
+    keywords:
+      - "wargaming"
+      - "simulation"
+      - "red teaming"
+      - "scenario analysis"
+      - "strategic foresight"
+      - "crisis simulation"
+    relevance_template: >
+      Applicable to Mason wargaming and strategic foresight capabilities in {matched_themes}.
+    recipient_type: "center"
+
+  cross_center:
+    display_name: "Cross-Center Collaboration"
+    description: "Interdisciplinary work spanning security, policy, AI, and resilience"
+    keyword_families:
+      - "national_security"
+      - "ai_and_technology"
+      - "governance_and_policy"
+      - "resilience"
+    keywords:
+      - "interdisciplinary"
+      - "convergence"
+      - "team science"
+      - "multi-disciplinary"
+    relevance_template: >
+      Could support cross-center collaboration spanning {matched_themes}.
+    recipient_type: "interdisciplinary_team"
+
+# Recipient type definitions for eligibility matching
+recipient_types:
+  center:
+    description: "University research center or institute"
+    can_be_pi: true
+    needs_institutional_support: true
+  faculty_pi:
+    description: "Individual faculty principal investigator"
+    can_be_pi: true
+    needs_institutional_support: false
+  interdisciplinary_team:
+    description: "Multi-PI or cross-center team"
+    can_be_pi: true
+    needs_institutional_support: true
+  lab:
+    description: "Applied research lab"
+    can_be_pi: true
+    needs_institutional_support: true
+  student_faculty_initiative:
+    description: "Student-faculty joint initiative"
+    can_be_pi: false
+    needs_institutional_support: true

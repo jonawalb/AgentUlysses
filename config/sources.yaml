@@ -1,0 +1,210 @@
+# Agent Ulysses — Source Registry
+# Each source defines its type, endpoint, and search configuration.
+# Sources can be enabled/disabled without code changes.
+
+sources:
+  grants_gov:
+    enabled: true
+    type: "api"
+    adapter: "grants_gov"
+    display_name: "Grants.gov"
+    base_url: "https://api.grants.gov/v1/api/search2"
+    description: "Primary U.S. federal grants portal"
+    requires_api_key: false
+    rate_limit_delay: 2.0
+    search_config:
+      # Grants.gov uses specific agency codes and keywords
+      agencies:
+        - "DOD"
+        - "DHS"
+        - "DOS"
+        - "DOE"
+        - "DOC"
+        - "DOJ"
+        - "NASA"
+        - "NSF"
+        - "HHS"
+        - "USAID"
+      funding_instrument_types:
+        - "G"   # Grant
+        - "CA"  # Cooperative Agreement
+        - "O"   # Other
+      eligibility_codes:
+        - "20"  # Public/State controlled institution of higher education
+        - "00"  # State governments (for pass-through)
+        - "12"  # Other
+      status_filter: "posted"
+
+  sam_gov:
+    enabled: true
+    type: "api"
+    adapter: "sam_gov"
+    display_name: "SAM.gov"
+    base_url: "https://api.sam.gov/prod/opportunities/v2/search"
+    description: "System for Award Management — contract opportunities, BAAs, RFPs"
+    requires_api_key: true
+    api_key_env: "ULYSSES_SAM_GOV_API_KEY"
+    rate_limit_delay: 2.0
+    search_config:
+      notice_types:
+        - "p"     # Presolicitation
+        - "o"     # Solicitation
+        - "k"     # Combined Synopsis/Solicitation
+        - "r"     # Sources Sought
+      set_aside_codes: []
+      active_only: true
+
+  nsf:
+    enabled: true
+    type: "api"
+    adapter: "nsf"
+    display_name: "National Science Foundation"
+    base_url: "https://www.nsf.gov/awardsearch/advancedSearchResult"
+    # NSF funding opportunities page
+    opportunities_url: "https://new.nsf.gov/funding/opportunities"
+    description: "NSF funding opportunities and program announcements"
+    requires_api_key: false
+    rate_limit_delay: 2.0
+
+  challenge_gov:
+    enabled: true
+    type: "api"
+    adapter: "challenge_gov"
+    display_name: "Challenge.gov"
+    base_url: "https://portal.challenge.gov/api/challenges"
+    description: "Federal prize competitions and challenges"
+    requires_api_key: false
+    rate_limit_delay: 1.5
+
+  # --- Web-scraped sources ---
+  # These use the generic_web adapter with source-specific selectors
+
+  darpa:
+    enabled: true
+    type: "web"
+    adapter: "generic_web"
+    display_name: "DARPA"
+    base_url: "https://sam.gov/search/?index=opp&sort=-modifiedDate&page=1&pageSize=25&sfm%5Bstatus%5D%5Bis_active%5D=true&sfm%5BsimpleSearch%5D%5BkeywordRadio%5D=ALL"
+    # DARPA opportunities are listed on SAM.gov; this is a supplementary scrape
+    description: "Defense Advanced Research Projects Agency"
+    requires_api_key: false
+    rate_limit_delay: 3.0
+    search_config:
+      search_keywords:
+        - "DARPA"
+      parse_strategy: "sam_gov_web"
+
+  onr:
+    enabled: true
+    type: "web"
+    adapter: "generic_web"
+    display_name: "Office of Naval Research"
+    base_url: "https://www.nre.navy.mil/work-with-us/funding-opportunities"
+    description: "ONR funding opportunities"
+    requires_api_key: false
+    rate_limit_delay: 3.0
+    search_config:
+      parse_strategy: "link_list"
+      link_selector: "a[href*='grants.gov'], a[href*='sam.gov'], a.funding-link"
+
+  dhs_st:
+    enabled: true
+    type: "web"
+    adapter: "generic_web"
+    display_name: "DHS Science & Technology"
+    base_url: "https://www.dhs.gov/science-and-technology/funding-opportunities"
+    description: "DHS S&T Directorate funding opportunities"
+    requires_api_key: false
+    rate_limit_delay: 3.0
+    search_config:
+      parse_strategy: "link_list"
+
+  state_dept:
+    enabled: true
+    type: "web"
+    adapter: "generic_web"
+    display_name: "Department of State"
+    base_url: "https://www.state.gov/bureau-of-democracy-human-rights-and-labor-requests-for-proposals/"
+    description: "State Department DRL and related bureau funding"
+    requires_api_key: false
+    rate_limit_delay: 3.0
+    search_config:
+      parse_strategy: "link_list"
+
+  nist:
+    enabled: true
+    type: "web"
+    adapter: "generic_web"
+    display_name: "NIST"
+    base_url: "https://www.nist.gov/grants-funding-opportunities"
+    description: "National Institute of Standards and Technology"
+    requires_api_key: false
+    rate_limit_delay: 3.0
+    search_config:
+      parse_strategy: "link_list"
+
+# --- Foundation and Nonprofit Sources ---
+# These are searched via web scraping of their grants/RFP pages
+
+  carnegie:
+    enabled: true
+    type: "web"
+    adapter: "generic_web"
+    display_name: "Carnegie Corporation of New York"
+    base_url: "https://www.carnegie.org/grants/"
+    description: "Carnegie Corporation grants (international peace, governance, technology)"
+    requires_api_key: false
+    rate_limit_delay: 3.0
+    search_config:
+      parse_strategy: "link_list"
+      keyword_families: ["national_security", "governance_and_policy", "ai_and_technology"]
+
+  macarthur:
+    enabled: true
+    type: "web"
+    adapter: "generic_web"
+    display_name: "MacArthur Foundation"
+    base_url: "https://www.macfound.org/grants/"
+    description: "MacArthur Foundation (nuclear policy, climate, justice, technology)"
+    requires_api_key: false
+    rate_limit_delay: 3.0
+    search_config:
+      parse_strategy: "link_list"
+      keyword_families: ["deterrence_and_strategy", "governance_and_policy"]
+
+  smith_richardson:
+    enabled: true
+    type: "web"
+    adapter: "generic_web"
+    display_name: "Smith Richardson Foundation"
+    base_url: "https://www.srf.org/programs/"
+    description: "Smith Richardson Foundation (international security, domestic public policy)"
+    requires_api_key: false
+    rate_limit_delay: 3.0
+    search_config:
+      parse_strategy: "link_list"
+      keyword_families: ["national_security", "deterrence_and_strategy", "governance_and_policy"]
+
+  sam_gov_manual:
+    enabled: false
+    type: "seed"
+    adapter: "manual_seed"
+    display_name: "SAM.gov (Manual Web Search)"
+    base_url: "https://sam.gov"
+    description: "SAM.gov opportunities collected via manual web search (used when API quota is exhausted)"
+    requires_api_key: false
+    rate_limit_delay: 0
+    seed_file: "sam_gov_manual_seed.json"
+
+  open_philanthropy:
+    enabled: true
+    type: "web"
+    adapter: "generic_web"
+    display_name: "Open Philanthropy"
+    base_url: "https://www.openphilanthropy.org/rfps/"
+    description: "Open Philanthropy RFPs (AI safety, biosecurity, governance)"
+    requires_api_key: false
+    rate_limit_delay: 3.0
+    search_config:
+      parse_strategy: "link_list"
+      keyword_families: ["ai_and_technology", "resilience", "governance_and_policy"]

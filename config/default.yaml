@@ -1,0 +1,88 @@
+# Agent Ulysses — Main Configuration
+# All values here can be overridden via environment variables prefixed with ULYSSES_
+
+# --- Run Settings ---
+run:
+  # Minimum deadline date for included opportunities (YYYY-MM-DD)
+  deadline_cutoff: "2026-01-01"
+  # Maximum number of opportunities to include in report
+  max_results: 200
+  # Enable dry-run mode (search + validate but do not write report)
+  dry_run: false
+  # Output directory for reports (absolute path or relative to cwd)
+  output_dir: "./output"
+  # Output filename pattern. Tokens: {date}, {time}, {timestamp}
+  filename_pattern: "AgentUlysses_{date}_{time}"
+
+# --- HTTP Fetcher Settings ---
+fetcher:
+  # User-Agent header for all requests
+  user_agent: "AgentUlysses/0.1 (George Mason University Research; grant-discovery-bot)"
+  # Global timeout per request in seconds
+  timeout: 30
+  # Maximum retries per request
+  max_retries: 3
+  # Backoff multiplier between retries (seconds)
+  retry_backoff: 2.0
+  # Minimum delay between requests to the same domain (seconds)
+  rate_limit_delay: 1.5
+  # Maximum concurrent connections
+  max_concurrent: 5
+  # Whether to verify SSL certificates
+  verify_ssl: true
+
+# --- Validation Settings ---
+validation:
+  # Require a live URL that returns HTTP 200
+  require_live_url: true
+  # Require a deadline or explicit "rolling" status
+  require_deadline_or_rolling: true
+  # Maximum age of a cached validation result (hours)
+  cache_ttl_hours: 24
+  # Mark as ambiguous if deadline cannot be parsed
+  flag_ambiguous_deadlines: true
+
+# --- Scoring Weights (must sum to 1.0) ---
+scoring:
+  relevance_weight: 0.35
+  time_sensitivity_weight: 0.15
+  award_size_weight: 0.10
+  sponsor_prestige_weight: 0.15
+  feasibility_weight: 0.15
+  confidence_weight: 0.10
+
+# --- Deduplication Settings ---
+dedup:
+  # Fuzzy match threshold (0-100) for title similarity
+  title_similarity_threshold: 85
+  # Also deduplicate on URL normalization
+  url_normalization: true
+
+# --- Logging ---
+logging:
+  level: "INFO"
+  # Log file path (null = stdout only)
+  file: null
+  # Include timestamps in log output
+  timestamps: true
+  # Log format
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+
+# --- Report Settings ---
+report:
+  # Include excluded opportunities appendix
+  include_exclusions: true
+  # Include source health appendix
+  include_source_health: true
+  # Include query keywords appendix
+  include_query_log: true
+  # Maximum opportunities per priority tier in executive summary
+  executive_summary_top_n: 10
+  # PDF page size
+  page_size: "letter"
+
+# --- API Keys (prefer environment variables) ---
+# These are read from env vars: ULYSSES_SAM_GOV_API_KEY, etc.
+api_keys:
+  sam_gov: "${ULYSSES_SAM_GOV_API_KEY:}"
+  grants_gov: "${ULYSSES_GRANTS_GOV_API_KEY:}"

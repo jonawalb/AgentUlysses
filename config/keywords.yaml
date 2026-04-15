@@ -1,0 +1,240 @@
+# Agent Ulysses — Keyword Families and Synonyms
+# Each family is a named group of related search terms.
+# The query builder expands these into source-specific queries.
+
+keyword_families:
+  national_security:
+    primary:
+      - "national security"
+      - "defense research"
+      - "homeland security"
+      - "security studies"
+    synonyms:
+      - "national defense"
+      - "security policy"
+      - "defense policy"
+      - "strategic security"
+
+  ai_and_technology:
+    primary:
+      - "artificial intelligence"
+      - "machine learning"
+      - "autonomous systems"
+      - "emerging technology"
+    synonyms:
+      - "AI policy"
+      - "AI governance"
+      - "AI safety"
+      - "deep learning"
+      - "neural networks"
+      - "human-machine teaming"
+      - "decision support systems"
+      - "autonomy"
+      - "computer vision defense"
+      - "natural language processing"
+
+  cyber:
+    primary:
+      - "cybersecurity"
+      - "cyber defense"
+      - "cyber operations"
+      - "cyber policy"
+    synonyms:
+      - "information security"
+      - "network defense"
+      - "critical infrastructure protection"
+      - "cyber resilience"
+      - "cyber threat intelligence"
+      - "offensive cyber"
+      - "defensive cyber"
+
+  indo_pacific:
+    primary:
+      - "Indo-Pacific security"
+      - "Taiwan security"
+      - "China strategic competition"
+      - "East Asia security"
+    synonyms:
+      - "Taiwan Strait"
+      - "cross-strait relations"
+      - "PRC military"
+      - "South China Sea"
+      - "AUKUS"
+      - "Quad security"
+      - "Japan defense"
+      - "Korea security"
+      - "Pacific deterrence"
+      - "Indo-Pacific strategy"
+      - "Chinese military modernization"
+
+  deterrence_and_strategy:
+    primary:
+      - "deterrence"
+      - "strategic competition"
+      - "arms control"
+      - "nuclear policy"
+    synonyms:
+      - "extended deterrence"
+      - "escalation dynamics"
+      - "strategic stability"
+      - "nuclear deterrence"
+      - "conventional deterrence"
+      - "compellence"
+      - "signaling"
+      - "coercion"
+      - "gray zone"
+      - "hybrid warfare"
+
+  intelligence_and_influence:
+    primary:
+      - "intelligence analysis"
+      - "influence operations"
+      - "disinformation"
+      - "information warfare"
+    synonyms:
+      - "cognitive security"
+      - "narrative warfare"
+      - "propaganda analysis"
+      - "open source intelligence"
+      - "OSINT"
+      - "foreign interference"
+      - "election security"
+      - "information integrity"
+      - "strategic communications"
+      - "counter-disinformation"
+
+  defense_innovation:
+    primary:
+      - "defense innovation"
+      - "defense technology"
+      - "military modernization"
+      - "defense acquisition"
+    synonyms:
+      - "defense industrial base"
+      - "supply chain security"
+      - "semiconductor policy"
+      - "technology competition"
+      - "dual-use technology"
+      - "defense experimentation"
+      - "rapid prototyping"
+      - "defense entrepreneurship"
+      - "SBIR"
+      - "STTR"
+
+  resilience:
+    primary:
+      - "resilience"
+      - "emergency preparedness"
+      - "critical infrastructure"
+      - "continuity of operations"
+    synonyms:
+      - "disaster response"
+      - "civil defense"
+      - "COOP"
+      - "infrastructure security"
+      - "community resilience"
+      - "climate security"
+      - "biosecurity"
+      - "pandemic preparedness"
+
+  governance_and_policy:
+    primary:
+      - "public policy"
+      - "governance"
+      - "institutional capacity"
+      - "democracy"
+    synonyms:
+      - "democratic governance"
+      - "policy analysis"
+      - "statecraft"
+      - "civil-military relations"
+      - "security sector reform"
+      - "rule of law"
+      - "transparency"
+      - "accountability"
+
+  regional_security:
+    primary:
+      - "European security"
+      - "NATO"
+      - "Middle East security"
+      - "Arctic security"
+    synonyms:
+      - "transatlantic relations"
+      - "Russia"
+      - "Ukraine"
+      - "Iran"
+      - "Gulf security"
+      - "Africa security"
+      - "Latin America security"
+      - "Arctic strategy"
+      - "polar security"
+
+  wargaming:
+    primary:
+      - "wargaming"
+      - "simulation"
+      - "strategic foresight"
+      - "scenario analysis"
+    synonyms:
+      - "tabletop exercise"
+      - "red teaming"
+      - "operational analysis"
+      - "modeling and simulation"
+      - "decision science"
+      - "crisis simulation"
+      - "war game"
+
+  maritime_security:
+    primary:
+      - "maritime security"
+      - "naval strategy"
+      - "sea power"
+    synonyms:
+      - "freedom of navigation"
+      - "maritime domain awareness"
+      - "undersea warfare"
+      - "coast guard"
+      - "port security"
+      - "maritime law"
+
+  conflict_and_violence:
+    primary:
+      - "conflict analysis"
+      - "political violence"
+      - "terrorism"
+      - "counterterrorism"
+    synonyms:
+      - "insurgency"
+      - "counterinsurgency"
+      - "radicalization"
+      - "violent extremism"
+      - "peace and conflict"
+      - "stabilization"
+      - "post-conflict"
+
+# Sponsor-specific vocabulary overrides
+# Some sources use different terminology for similar concepts
+sponsor_vocabulary:
+  darpa:
+    extras:
+      - "breakthrough technology"
+      - "transformative research"
+      - "high-risk high-reward"
+  nsf:
+    extras:
+      - "fundamental research"
+      - "STEM education"
+      - "convergence research"
+  dod:
+    extras:
+      - "warfighter"
+      - "joint force"
+      - "operational capability"
+      - "force modernization"
+  dhs:
+    extras:
+      - "homeland defense"
+      - "border security"
+      - "transportation security"
+      - "first responder"
